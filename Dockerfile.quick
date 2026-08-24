@@ -1,0 +1,18 @@
+FROM alpine:3.20
+WORKDIR /app
+RUN apk add --no-cache ca-certificates tzdata
+COPY proxy-gateway /usr/local/bin/proxy-gateway
+COPY web ./web
+ENV CONTROL_ADDR=0.0.0.0:3481
+ENV PROXY_ADDR=0.0.0.0:3480
+ENV SOCKS5_ADDR=0.0.0.0:3482
+ENV SOCKS5_AUTH_MODE=userpass
+ENV SOCKS5_DEFAULT_PORT=0
+ENV DB_PATH=/data/proxy.db
+ENV MIHOMO_UPSTREAM_HOST=127.0.0.1
+ENV MIHOMO_CONFIG_PATH=/config/config.yaml
+ENV MIHOMO_RUNTIME_CONFIG_PATH=/config/config.yaml
+ENV MIHOMO_BINARY=/usr/local/bin/mihomo
+ENV MIHOMO_AUTO_SPAWN=true
+EXPOSE 3480 3481 3482
+ENTRYPOINT ["/usr/local/bin/proxy-gateway"]

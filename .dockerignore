@@ -1,0 +1,8 @@
+.git
+.cache
+bin
+generated/*
+!generated/.gitkeep
+*.log
+*.tmp
+*.swp

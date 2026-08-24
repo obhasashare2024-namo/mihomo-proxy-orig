@@ -1,0 +1,36 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mihomo-proxy-gateway:latest
+    container_name: proxy-gateway
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      ADMIN_KEY: 123456
+      MIHOMO_UPSTREAM_HOST: 127.0.0.1
+      MIHOMO_BINARY: /usr/local/bin/mihomo
+      MIHOMO_AUTO_SPAWN: "true"
+    volumes:
+      - ${NAS_DATA_DIR:-/data/docker/mihomo-gateway/data}:/data/
+      - ${NAS_CONFIG_DIR:-/data/docker/mihomo-gateway/config}:/config/
+    ports:
+      - 3480:3480
+      - 3482:3482
+      - 3481:3481
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -qO-
+        - http://127.0.0.1:3481/healthz
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

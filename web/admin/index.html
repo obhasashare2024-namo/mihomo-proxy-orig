@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mihomo Proxy 管理台</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+    <link rel="stylesheet" href="./assets/admin.css?v=20260327-01" />
+  </head>
+  <body>
+    <div class="admin-auth-screen d-none" id="admin-auth-screen">
+      <div class="admin-auth-card">
+        <div class="admin-auth-mark">MP</div>
+        <h1 class="admin-auth-title">后台登录</h1>
+        <p class="admin-auth-text">请输入环境变量 <code>ADMIN_KEY</code> 对应的口令后再进入管理台。</p>
+        <form class="admin-auth-form" id="admin-auth-form">
+          <label class="form-label" for="admin-auth-key">管理员口令</label>
+          <input id="admin-auth-key" class="form-control" type="password" autocomplete="off" placeholder="请输入 ADMIN_KEY" />
+          <button type="button" class="btn btn-amber action-btn-primary" id="admin-auth-submit">登录</button>
+        </form>
+      </div>
+    </div>
+    <div class="page shell-page">
+      <aside class="navbar navbar-vertical navbar-expand-lg shell-sidebar">
+        <div class="container-fluid">
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#sidebar-menu"
+            aria-controls="sidebar-menu"
+            aria-expanded="false"
+            aria-label="切换菜单"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="navbar-brand navbar-brand-autodark">
+            <div class="brand-mark">MP</div>
+            <div>
+              <div class="brand-title">Mihomo Proxy</div>
+              <div class="brand-subtitle">节点与订阅管理台</div>
+            </div>
+          </div>
+          <div class="collapse navbar-collapse" id="sidebar-menu">
+            <ul class="navbar-nav pt-lg-3">
+              <li class="nav-item">
+                <a class="nav-link active" href="#overview" data-section-target="overview">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-home"></i>
+                  </span>
+                  <span class="nav-link-title">概览</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#import-center" data-section-target="import-center">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-database-import"></i>
+                  </span>
+                  <span class="nav-link-title">导入中心</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#subscriptions" data-section-target="subscriptions">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-link"></i>
+                  </span>
+                  <span class="nav-link-title">订阅管理</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#nodes" data-section-target="nodes">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-server-2"></i>
+                  </span>
+                  <span class="nav-link-title">节点管理</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#node-groups" data-section-target="node-groups">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-folders"></i>
+                  </span>
+                  <span class="nav-link-title">分组管理</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#mihomo-nodes" data-section-target="mihomo-nodes">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-brand-speedtest"></i>
+                  </span>
+                  <span class="nav-link-title">mihomo节点</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#node-usage" data-section-target="node-usage">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-chart-histogram"></i>
+                  </span>
+                  <span class="nav-link-title">节点用量</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#proxy-sessions" data-section-target="proxy-sessions">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-route-2"></i>
+                  </span>
+                  <span class="nav-link-title">会话日志</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#settings" data-section-target="settings">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-adjustments-horizontal"></i>
+                  </span>
+                  <span class="nav-link-title">配置中心</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#api-docs" data-section-target="api-docs">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block">
+                    <i class="ti ti-file-text"></i>
+                  </span>
+                  <span class="nav-link-title">API 文档</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <div class="page-wrapper shell-wrapper">
+        <header class="navbar navbar-expand-md shell-topbar">
+          <div class="container-xl">
+            <div class="row align-items-center flex-fill">
+              <div class="col">
+                <div class="topbar-heading">
+                  <div class="topbar-title-row">
+                    <h1 class="page-title mb-0" id="page-title">概览</h1>
+                  </div>
+                </div>
+              </div>
+              <div class="col-auto">
+                <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="admin-auth-logout">退出登录</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="page-body">
+          <div class="container-xl">
+            <div class="alert alert-important alert-info app-notice d-none" id="global-notice" role="alert"></div>
+            <section class="content-section active" data-section="overview">
+              <div class="row row-deck row-cards">
+                <div class="col-sm-6 col-lg-3">
+                  <div class="card metric-card">
+                    <div class="card-body">
+                      <div class="metric-topline">
+                        <div class="metric-label">订阅总数</div>
+                        <span class="metric-badge">订阅</span>
+                      </div>
+                      <div class="metric-value-row">
+                        <div class="metric-value" id="summary-subscription-total">0</div>
+                        <div class="metric-inline-note" id="summary-subscription-enabled">已启用 0</div>
+                      </div>
+                      <div class="metric-trend text-success">
+                        <i class="ti ti-arrow-up-right"></i>
+                        当前状态稳定
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                  <div class="card metric-card">
+                    <div class="card-body">
+                      <div class="metric-topline">
+                        <div class="metric-label">节点总数</div>
+                        <span class="metric-badge">节点池</span>
+                      </div>
+                      <div class="metric-value-row">
+                        <div class="metric-value" id="summary-node-total">0</div>
+                        <div class="metric-inline-note">活跃池</div>
+                      </div>
+                      <div class="metric-trend text-muted">
+                        <i class="ti ti-stack-2"></i>
+                        覆盖 40000 - 40285
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                  <div class="card metric-card">
+                    <div class="card-body">
+                      <div class="metric-topline">
+                        <div class="metric-label">在线节点</div>
+                        <span class="metric-badge">状态</span>
+                      </div>
+                      <div class="metric-value-row">
+                        <div class="metric-value" id="summary-node-enabled">0</div>
+                        <div class="metric-inline-note" id="summary-node-enabled-rate">0%</div>
+                      </div>
+                      <div class="metric-trend text-success">
+                        <i class="ti ti-heart-rate-monitor"></i>
+                        存活比例正常
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                  <div class="card metric-card">
+                    <div class="card-body">
+                      <div class="metric-topline">
+                        <div class="metric-label">最近导入</div>
+                        <span class="metric-badge">导入</span>
+                      </div>
+                      <div class="metric-value-row">
+                        <div class="metric-value metric-value-sm" id="summary-last-import-time">-</div>
+                        <div class="metric-inline-note" id="summary-last-import-date">未导入</div>
+                      </div>
+                      <div class="metric-trend text-muted">
+                        <i class="ti ti-history"></i>
+                        <span id="summary-last-import-note">等待下一次导入</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row row-cards mt-1">
+                <div class="col-lg-8">
+                  <div class="card panel-card">
+                    <div class="card-header">
+                      <div class="panel-head">
+                        <div>
+                        <h3 class="card-title">操作路径</h3>
+                        <div class="card-subtitle">将高频操作压缩成 3 个入口，避免多层跳转</div>
+                        </div>
+                        <div class="panel-tag">三步流程</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="step-grid">
+                        <button type="button" class="step-card" data-section-target="import-center">
+                          <span class="step-index">01</span>
+                          <span class="step-title-row">
+                            <span class="step-title">导入订阅或节点</span>
+                            <span class="step-link-hint">进入模块</span>
+                          </span>
+                          <span class="step-desc">支持订阅 URL、单节点录入和批量 JSON 导入。</span>
+                          <span class="step-meta">订阅地址 / 单节点 / 批量 JSON</span>
+                        </button>
+                        <button type="button" class="step-card" data-section-target="subscriptions">
+                          <span class="step-index">02</span>
+                          <span class="step-title-row">
+                            <span class="step-title">管理订阅状态</span>
+                            <span class="step-link-hint">进入模块</span>
+                          </span>
+                          <span class="step-desc">在订阅列表里启停、手动导入和删除记录。</span>
+                          <span class="step-meta">启用 / 停用 / 导入 / 删除</span>
+                        </button>
+                        <button type="button" class="step-card" data-section-target="nodes">
+                          <span class="step-index">03</span>
+                          <span class="step-title-row">
+                            <span class="step-title">管理节点池</span>
+                            <span class="step-link-hint">进入模块</span>
+                          </span>
+                          <span class="step-desc">查看节点状态，执行启停和删除。</span>
+                          <span class="step-meta">节点池 / 状态 / 操作</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4">
+                  <div class="card panel-card">
+                    <div class="card-header">
+                      <div>
+                        <h3 class="card-title">最近事件</h3>
+                        <div class="card-subtitle">展示最近的导入、启停和删除操作</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="timeline-simple" id="activity-feed"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="import-center">
+              <div class="section-banner">
+                <div>
+                  <h2 class="section-title">导入中心</h2>
+                  <p class="section-text">
+                    将订阅地址、单节点录入和批量 JSON 导入统一到一个面板，后续直接接现有导入 API。
+                  </p>
+                </div>
+                <div class="section-status-grid section-status-grid-nodes">
+                  <div class="status-tile">
+                    <span class="status-label">导入方式</span>
+                    <span class="status-value">3</span>
+                  </div>
+                  <div class="status-tile">
+                    <span class="status-label">端口分配</span>
+                    <span class="status-value">自动</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row row-cards">
+                <div class="col-12">
+                  <div class="card panel-card h-100">
+                    <div class="card-header">
+                      <div class="panel-head">
+                        <div>
+                        <h3 class="card-title">通过订阅导入</h3>
+                        <div class="card-subtitle">对应现有 `/api/v1/admin/import` 的 `subscriptionUrl` 模式</div>
+                        </div>
+                        <div class="panel-tag">订阅地址</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <form>
+                        <div class="mb-3">
+                          <label class="form-label">订阅名称</label>
+                          <input
+                            type="text"
+                            id="import-subscription-name"
+                            class="form-control"
+                            placeholder="例如：主订阅-A"
+                          />
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">订阅地址</label>
+                          <input
+                            type="url"
+                            id="import-subscription-url"
+                            class="form-control"
+                            placeholder="https://example.com/subscription"
+                          />
+                        </div>
+                        <div class="form-hint">提交时会先写入订阅记录，再执行导入；本地端口由后端自动分配。</div>
+                        <div class="d-flex gap-2">
+                          <button type="button" id="import-subscription-submit" class="btn btn-amber action-btn-primary">
+                            <i class="ti ti-cloud-download"></i>
+                            开始导入
+                          </button>
+                          <button type="reset" class="btn btn-outline-secondary action-btn-secondary">清空</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="card panel-card h-100">
+                    <div class="card-header">
+                      <div class="panel-head">
+                        <div>
+                        <h3 class="card-title">单个节点导入</h3>
+                        <div class="card-subtitle">适合手动录入或临时补节点</div>
+                        </div>
+                        <div class="panel-tag">手动录入</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <form>
+                        <div class="row">
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">节点名称</label>
+                            <input type="text" id="single-node-name" class="form-control" placeholder="HK-01" />
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">节点类型</label>
+                            <select id="single-node-type" class="form-select">
+                              <option>ss</option>
+                              <option>trojan</option>
+                              <option>vmess</option>
+                              <option>vless</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-md-8 mb-3">
+                            <label class="form-label">服务地址</label>
+                            <input type="text" id="single-node-server" class="form-control" placeholder="1.2.3.4" />
+                          </div>
+                          <div class="col-md-4 mb-3">
+                            <label class="form-label">远程端口</label>
+                            <input type="number" id="single-node-port" class="form-control" placeholder="443" />
+                          </div>
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">协议补充</label>
+                          <input type="text" id="single-node-protocol" class="form-control" placeholder="可选，默认同 type" />
+                        </div>
+                        <div class="mb-3">
+                          <div class="d-flex justify-content-between align-items-center gap-2">
+                            <label class="form-label mb-0">高级 Mihomo Proxy JSON</label>
+                            <div class="d-flex gap-2">
+                              <button type="button" id="single-node-fill-example" class="btn btn-outline-secondary btn-sm">填充示例</button>
+                              <button type="button" id="single-node-clear-advanced" class="btn btn-outline-secondary btn-sm">清空高级配置</button>
+                            </div>
+                          </div>
+                          <textarea
+                            id="single-node-advanced"
+                            class="form-control code-input"
+                            rows="9"
+                            spellcheck="false"
+                            placeholder='可选。填写除 name/type/server/port/protocol 外的完整 Mihomo proxy 字段，例如：{"password":"xxx","cipher":"aes-128-gcm","udp":true}'
+                          ></textarea>
+                          <div class="form-hint">
+                            常用字段以上面的表单为准；这里填写的 JSON 会合并到当前节点对象，适合补充 <code>password</code>、<code>uuid</code>、<code>cipher</code>、<code>tls</code>、<code>ws-opts</code>、<code>grpc-opts</code> 等完整配置。
+                          </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                          <button type="button" id="single-node-submit" class="btn btn-amber action-btn-primary">
+                            <i class="ti ti-plus"></i>
+                            导入单个节点
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="card panel-card">
+                    <div class="card-header">
+                        <div class="panel-head">
+                        <div>
+                        <h3 class="card-title">批量导入</h3>
+                        <div class="card-subtitle">支持 JSON、Clash YAML、Base64 订阅内容和多行 URI</div>
+                        </div>
+                        <div class="panel-tag">批量导入</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-lg-8">
+                          <label class="form-label">导入内容</label>
+                          <div class="batch-import-meta">
+                            <span class="batch-import-hint-label">格式识别</span>
+                            <span id="batch-import-format" class="batch-import-format-pill muted">等待输入</span>
+                          </div>
+                          <textarea
+                            class="form-control code-input"
+                            id="nodes-json"
+                            rows="14"
+                            spellcheck="false"
+                            placeholder='支持 JSON、Clash YAML、Base64 订阅内容，或 ss:// / trojan:// / vmess:// 多行节点'
+                          ></textarea>
+                        </div>
+                        <div class="col-lg-4">
+                          <div class="aside-card">
+                            <div class="aside-title">批量导入说明</div>
+                            <ul class="aside-list">
+                              <li>支持数组 JSON、Clash YAML、Base64 订阅原文和多行 URI。</li>
+                              <li>本地监听端口由后端自动分配，无需再手动设置范围。</li>
+                              <li>后端会返回导入成功数与失败详情。</li>
+                            </ul>
+                            <div class="d-grid gap-2">
+                              <button
+                                type="button"
+                                class="btn btn-outline-secondary action-btn-secondary"
+                                id="fill-sample-json"
+                              >
+                                填充示例
+                              </button>
+                              <button
+                                type="button"
+                                class="btn btn-outline-secondary action-btn-secondary"
+                                id="import-batch-preview"
+                              >
+                                预解析
+                              </button>
+                              <button type="button" id="import-batch-submit" class="btn btn-amber action-btn-primary">
+                                <i class="ti ti-upload"></i>
+                                批量导入
+                              </button>
+                              <button
+                                type="button"
+                                class="btn btn-outline-danger action-btn-secondary"
+                                id="clear-json"
+                              >
+                                清空内容
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                        <div id="batch-preview-shell" class="batch-preview-shell d-none">
+                        <div class="batch-preview-head">
+                          <div>
+                            <div class="batch-preview-title">预解析结果</div>
+                            <div id="batch-preview-summary" class="batch-preview-summary">尚未执行预解析</div>
+                          </div>
+                          <div id="batch-preview-format" class="batch-preview-pill">-</div>
+                        </div>
+                        <div id="batch-preview-stats" class="batch-preview-stats"></div>
+                        <div id="batch-preview-list" class="batch-preview-list"></div>
+                        <div id="batch-preview-issues-shell" class="batch-preview-issues-shell d-none">
+                          <div class="batch-preview-issues-title">无效节点</div>
+                          <div id="batch-preview-issues" class="batch-preview-issues"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="subscriptions">
+              <div class="section-banner">
+                <div>
+                  <h2 class="section-title">订阅管理</h2>
+                  <p class="section-text">
+                    订阅记录、启停状态和手动导入都收口在这一页，操作路径尽量短，减少来回跳转。
+                  </p>
+                </div>
+                <div class="section-status-grid">
+                  <div class="status-tile">
+                    <span class="status-label">已启用</span>
+                    <span class="status-value" id="subscriptions-summary-enabled">0</span>
+                  </div>
+                  <div class="status-tile">
+                    <span class="status-label">最近导入</span>
+                    <span class="status-value" id="subscriptions-summary-last-import">未导入</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row row-cards">
+                <div class="col-12">
+                  <div class="card panel-card">
+                    <div class="card-header border-0">
+                      <div class="table-toolbar-shell">
+                        <div>
+                          <h3 class="card-title">订阅管理</h3>
+                          <div class="card-subtitle">新增、启停、手动导入、删除都在这页完成</div>
+                        </div>
+                        <div class="table-toolbar">
+                          <div class="toolbar-grid toolbar-grid-subscriptions">
+                            <input id="subscriptions-keyword" class="form-control" type="text" placeholder="搜索订阅名称或地址" />
+                            <select id="subscriptions-enabled" class="form-select">
+                              <option value="">全部状态</option>
+                              <option value="true">仅启用</option>
+                              <option value="false">仅停用</option>
+                            </select>
+                            <button id="subscription-create-open" class="btn btn-amber subscription-add-btn" type="button">
+                              <i class="ti ti-plus"></i>
+                              新增订阅
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body border-top">
+                      <div class="table-responsive table-surface">
+                        <table class="table table-vcenter table-hover card-table">
+                          <thead>
+                            <tr>
+                              <th>订阅名称</th>
+                              <th>订阅地址</th>
+                              <th class="table-col-center">节点数</th>
+                              <th class="table-col-center">端口范围</th>
+                              <th class="table-col-center">状态</th>
+                              <th class="table-col-center">最近导入</th>
+                              <th class="table-col-center">创建时间</th>
+                              <th class="operation-col table-col-center">操作</th>
+                            </tr>
+                          </thead>
+                          <tbody id="subscriptions-table-body"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="nodes">
+              <div class="section-banner section-banner-nodes">
+                <div class="section-banner-main">
+                  <h2 class="section-title">节点管理</h2>
+                  <p class="section-text">
+                    先把节点池的查看、启停和删除做扎实，编辑类操作暂时不进第一版，避免界面复杂化。
+                  </p>
+                </div>
+                <div class="section-status-grid section-status-grid-nodes">
+                  <div class="status-tile status-tile-compact">
+                    <span class="status-label">节点数</span>
+                    <span class="status-value" id="nodes-summary-total">0</span>
+                  </div>
+                  <div class="status-tile status-tile-compact">
+                    <span class="status-label">在线数</span>
+                    <span class="status-value" id="nodes-summary-alive">0</span>
+                  </div>
+                  <div class="status-tile status-tile-compact">
+                    <span class="status-label">离线数</span>
+                    <span class="status-value" id="nodes-summary-offline">0</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row row-cards">
+                <div class="col-12">
+                  <div class="card panel-card">
+                    <div class="card-header border-0">
+                      <div class="table-toolbar-shell">
+                        <div>
+                          <h3 class="card-title">节点管理</h3>
+                          <div class="card-subtitle">第一版先聚焦查看、启停、删除</div>
+                        </div>
+                        <div class="table-toolbar">
+                          <div class="filter-panel">
+                            <div class="toolbar-grid toolbar-grid-nodes">
+                              <div class="filter-field">
+                                <label class="filter-label">关键词</label>
+                                <input id="nodes-keyword" class="form-control" type="text" placeholder="搜索名称或 server" />
+                              </div>
+                              <div class="filter-field">
+                                <label class="filter-label">归属地</label>
+                                <input id="nodes-location" class="form-control" type="text" placeholder="国家 / 区域 / 城市" />
+                              </div>
+                              <div class="filter-field">
+                                <label class="filter-label">协议</label>
+                                <select id="nodes-protocol" class="form-select">
+                                  <option value="">全部协议</option>
+                                  <option value="ss">ss</option>
+                                  <option value="trojan">trojan</option>
+                                  <option value="vmess">vmess</option>
+                                  <option value="vless">vless</option>
+                                </select>
+                              </div>
+                              <div class="filter-field">
+                                <label class="filter-label">订阅</label>
+                                <select id="nodes-subscription" class="form-select">
+                                  <option value="">全部订阅</option>
+                                </select>
+                              </div>
+                              <div class="filter-field">
+                                <label class="filter-label">存活</label>
+                                <select id="nodes-alive" class="form-select">
+                                  <option value="">全部存活</option>
+                                  <option value="true">仅在线</option>
+                                  <option value="false">仅离线</option>
+                                </select>
+                              </div>
+                              <div class="filter-actions">
+                                <button id="nodes-reset" class="btn btn-outline-secondary node-reset-btn" type="button">重置</button>
+                              </div>
+                              <div class="filter-actions">
+                                <button id="nodes-check-all" class="btn btn-amber node-check-btn" type="button">
+                                  <i class="ti ti-activity-heartbeat"></i>
+                                  检测启用节点
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body border-top">
+                      <div class="table-responsive table-surface">
+                        <table class="table table-vcenter table-hover card-table">
+                          <thead>
+                            <tr>
+                              <th class="node-name-col">节点名称</th>
+                              <th class="table-col-center">本地端口</th>
+                              <th class="table-col-center">协议</th>
+                              <th class="node-subscription-col">所属订阅</th>
+                              <th>归属地</th>
+                              <th class="table-col-center">状态</th>
+                              <th class="table-col-center">存活</th>
+                              <th class="table-col-center">延迟</th>
+                              <th class="table-col-center">检测时间</th>
+                              <th class="operation-col table-col-center">操作</th>
+                            </tr>
+                          </thead>
+                          <tbody id="nodes-table-body"></tbody>
+                        </table>
+                      </div>
+                      <div class="table-pagination">
+                        <div class="table-pagination-meta" id="nodes-pagination-meta">共 0 条</div>
+                        <div class="table-pagination-actions">
+                          <button id="nodes-page-prev" class="btn btn-outline-secondary btn-sm" type="button">上一页</button>
+                          <span class="table-pagination-current" id="nodes-pagination-current">第 1 / 1 页</span>
+                          <button id="nodes-page-next" class="btn btn-outline-secondary btn-sm" type="button">下一页</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="node-groups">
+              <div class="section-banner section-banner-nodes">
+                <div class="section-banner-main">
+                  <h2 class="section-title">分组管理</h2>
+                  <p class="section-text">
+                    第一版先把“分组 + 分组端口 + 选节点”这套管理能力做起来。运行时按分组端口路由到节点的逻辑，下一轮再接。
+                  </p>
+                </div>
+                <div class="section-status-grid section-status-grid-nodes">
+                  <div class="status-tile status-tile-compact">
+                    <span class="status-label">分组总数</span>
+                    <span class="status-value" id="node-groups-summary-total">0</span>
+                  </div>
+                  <div class="status-tile status-tile-compact">
+                    <span class="status-label">已启用</span>
+                    <span class="status-value" id="node-groups-summary-enabled">0</span>
+                  </div>
+                  <div class="status-tile status-tile-compact">
+                    <span class="status-label">已关联节点</span>
+                    <span class="status-value" id="node-groups-summary-nodes">0</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row row-cards">
+                <div class="col-12">
+                  <div class="card panel-card">
+                    <div class="card-header border-0">
+                      <div class="table-toolbar-shell">
+                        <div>
+                          <h3 class="card-title">分组列表</h3>
+                          <div class="card-subtitle">按 table 方式统一管理分组，可在当前行展开查看分组下节点。</div>
+                        </div>
+                        <div class="table-toolbar">
+                          <div class="toolbar-grid toolbar-grid-node-groups">
+                            <div class="table-toolbar-note">
+                              分组端口后续会作为统一入口，主表负责浏览和管理，节点详情在二级 table 中展开查看。
+                            </div>
+                            <button id="node-group-create-open" class="btn btn-amber action-btn-primary" type="button">
+                              <i class="ti ti-plus"></i>
+                              新增分组
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body border-top">
+                      <div class="table-responsive table-surface">
+                        <table class="table table-vcenter table-hover card-table">
+                          <thead>
+                            <tr>
+                              <th>分组名称</th>
+                              <th class="table-col-center">分组端口</th>
+                              <th class="table-col-center">策略</th>
+                              <th class="table-col-center">节点数</th>
+                              <th class="table-col-center">启用节点</th>
+                              <th class="table-col-center">在线节点</th>
+                              <th class="table-col-center">24h 命中</th>
+                              <th class="table-col-center">最近命中</th>
+                              <th class="table-col-center">状态</th>
+                              <th class="operation-col table-col-center">操作</th>
+                            </tr>
+                          </thead>
+                          <tbody id="node-groups-table-body"></tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="mihomo-nodes">
+              <div class="section-banner">
+                <div>
+                  <h2 class="section-title">mihomo节点</h2>
+                  <p class="section-text">
+                    展示当前 <code>config.yaml</code> 中实际生效的监听节点，按 <code>listener + 对应 proxy</code> 查看，并支持手动同步。
+                  </p>
+                </div>
+                <div class="section-status-grid">
+                  <div class="status-tile">
+                    <span class="status-label">配置文件</span>
+                    <span class="status-value status-value-sm" id="mihomo-config-path">-</span>
+                  </div>
+                  <div class="status-tile">
+                    <span class="status-label">监听数</span>
+                    <span class="status-value" id="mihomo-listener-total">0</span>
+                  </div>
+                  <div class="status-tile">
+                    <span class="status-label">代理数</span>
+                    <span class="status-value" id="mihomo-proxy-total">0</span>
+                  </div>
+                  <div class="status-tile">
+                    <span class="status-label">最近更新</span>
+                    <span class="status-value status-value-sm" id="mihomo-updated-at">未同步</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row row-cards">
+                <div class="col-12">
+                  <div class="card panel-card">
+                    <div class="card-header border-0">
+                      <div class="table-toolbar-shell">
+                        <div>
+                          <h3 class="card-title">实际生效监听节点</h3>
+                          <div class="card-subtitle">读取当前 <code>config.yaml</code>，展示监听端口、监听类型和对应上游 proxy。</div>
+                        </div>
+                        <div class="table-toolbar">
+                          <div class="toolbar-grid toolbar-grid-mihomo">
+                            <input id="mihomo-keyword" class="form-control" type="text" placeholder="搜索 listener 名称、端口、proxy 名称或 server" />
+                            <button id="mihomo-reset" class="btn btn-outline-secondary" type="button">重置</button>
+                            <button id="mihomo-sync" class="btn btn-amber action-btn-primary" type="button">
+                              <i class="ti ti-refresh"></i>
+                              手动同步
+                            </button>
+                          </div>
+                          <div class="table-toolbar-note">
+                            这里展示的是 <code>mihomo</code> 当前使用的配置文件，不是数据库里的节点池。
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body border-top">
+                      <div class="table-responsive table-surface">
+                        <table class="table table-vcenter table-hover card-table">
+                          <thead>
+                            <tr>
+                              <th>Listener</th>
+                              <th>监听地址</th>
+                              <th class="table-col-center">本地端口</th>
+                              <th>Proxy</th>
+                              <th class="table-col-center">协议</th>
+                              <th>服务地址</th>
+                              <th class="table-col-center">远程端口</th>
+                              <th>规则</th>
+                              <th class="table-col-center">UDP</th>
+                            </tr>
+                          </thead>
+                          <tbody id="mihomo-table-body"></tbody>
+                        </table>
+                      </div>
+                      <div class="table-pagination">
+                        <div class="table-pagination-meta" id="mihomo-pagination-meta">共 0 条</div>
+                        <div class="table-pagination-actions">
+                          <button id="mihomo-page-prev" class="btn btn-outline-secondary btn-sm" type="button">上一页</button>
+                          <span class="table-pagination-current" id="mihomo-pagination-current">第 1 / 1 页</span>
+                          <button id="mihomo-page-next" class="btn btn-outline-secondary btn-sm" type="button">下一页</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="node-usage">
+              <div class="section-banner">
+                <div>
+                  <h2 class="section-title">节点用量</h2>
+                  <p class="section-text">
+                    汇总每个节点的使用频次、成功失败次数和累计流量，便于判断哪些节点在真正承载请求。
+                  </p>
+                </div>
+                <div class="section-status-grid">
+                  <div class="status-tile">
+                    <span class="status-label">统计节点</span>
+                    <span class="status-value" id="usage-summary-nodes">0</span>
+                  </div>
+                  <div class="status-tile">
+                    <span class="status-label">累计流量</span>
+                    <span class="status-value" id="usage-summary-bytes">0 B</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row row-cards">
+                <div class="col-12">
+                  <div class="card panel-card">
+                    <div class="card-header border-0">
+                      <div class="table-toolbar-shell">
+                        <div>
+                          <h3 class="card-title">节点使用统计</h3>
+                          <div class="card-subtitle">按节点聚合展示请求次数、成功率和总流量</div>
+                        </div>
+                        <div class="table-toolbar">
+                          <div class="toolbar-grid toolbar-grid-usage">
+                            <div class="filter-field">
+                              <label class="filter-label">关键词</label>
+                              <input id="usage-keyword" class="form-control" type="text" placeholder="搜索节点名称或订阅" />
+                            </div>
+                            <div class="filter-field">
+                              <label class="filter-label">订阅</label>
+                              <select id="usage-subscription" class="form-select">
+                                <option value="">全部订阅</option>
+                              </select>
+                            </div>
+                            <div class="filter-field">
+                              <label class="filter-label">时间范围</label>
+                              <input id="usage-range" class="form-control range-filter-input" type="text" placeholder="选择开始时间和结束时间" />
+                            </div>
+                            <div class="filter-actions">
+                              <button id="usage-reset" class="btn btn-outline-secondary node-reset-btn" type="button">重置</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body border-top">
+                      <div class="table-responsive table-surface">
+                        <table class="table table-vcenter table-hover card-table">
+                          <thead>
+                            <tr>
+                              <th>节点名称</th>
+                              <th>所属订阅</th>
+                              <th class="table-col-center">协议</th>
+                              <th class="table-col-center">请求次数</th>
+                              <th class="table-col-center">成功 / 失败</th>
+                              <th class="table-col-center">上行流量</th>
+                              <th class="table-col-center">下行流量</th>
+                              <th class="table-col-center">总流量</th>
+                              <th class="table-col-center">最近使用</th>
+                            </tr>
+                          </thead>
+                          <tbody id="usage-table-body"></tbody>
+                        </table>
+                      </div>
+                      <div class="table-pagination">
+                        <div class="table-pagination-meta" id="usage-pagination-meta">共 0 条</div>
+                        <div class="table-pagination-actions">
+                          <button id="usage-page-prev" class="btn btn-outline-secondary btn-sm" type="button">上一页</button>
+                          <span class="table-pagination-current" id="usage-pagination-current">第 1 / 1 页</span>
+                          <button id="usage-page-next" class="btn btn-outline-secondary btn-sm" type="button">下一页</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="proxy-sessions">
+              <div class="section-banner">
+                <div>
+                  <h2 class="section-title">会话日志</h2>
+                  <p class="section-text">
+                    展示最近的代理会话，包含目标地址、协议、状态、耗时和上下行流量，方便排查节点实际转发情况。
+                  </p>
+                </div>
+                <div class="section-status-grid">
+                  <div class="status-tile">
+                    <span class="status-label">最近会话</span>
+                    <span class="status-value" id="sessions-summary-total">0</span>
+                  </div>
+                  <div class="status-tile">
+                    <span class="status-label">当前页流量</span>
+                    <span class="status-value" id="sessions-summary-bytes">0 B</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row row-cards">
+                <div class="col-12">
+                  <div class="card panel-card">
+                    <div class="card-header border-0">
+                      <div class="table-toolbar-shell">
+                        <div>
+                          <h3 class="card-title">代理会话记录</h3>
+                          <div class="card-subtitle">第一版记录 HTTP、CONNECT 和 SOCKS5 CONNECT 会话</div>
+                        </div>
+                        <div class="table-toolbar">
+                          <div class="toolbar-grid toolbar-grid-sessions">
+                            <div class="filter-field">
+                              <label class="filter-label">目标地址</label>
+                              <input id="sessions-target" class="form-control" type="text" placeholder="搜索目标 host" />
+                            </div>
+                            <div class="filter-field">
+                              <label class="filter-label">协议</label>
+                              <select id="sessions-protocol" class="form-select">
+                                <option value="">全部协议</option>
+                                <option value="http">http</option>
+                                <option value="connect">connect</option>
+                                <option value="socks5-connect">socks5-connect</option>
+                              </select>
+                            </div>
+                            <div class="filter-field">
+                              <label class="filter-label">状态</label>
+                              <select id="sessions-status" class="form-select">
+                                <option value="">全部状态</option>
+                                <option value="success">success</option>
+                                <option value="upstream_error">upstream_error</option>
+                                <option value="upstream_connect_failed">upstream_connect_failed</option>
+                                <option value="stream_error">stream_error</option>
+                              </select>
+                            </div>
+                            <div class="filter-field">
+                              <label class="filter-label">时间范围</label>
+                              <input id="sessions-range" class="form-control range-filter-input" type="text" placeholder="选择开始时间和结束时间" />
+                            </div>
+                            <div class="filter-actions">
+                              <button id="sessions-reset" class="btn btn-outline-secondary node-reset-btn" type="button">重置</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-body border-top">
+                      <div class="table-responsive table-surface">
+                        <table class="table table-vcenter table-hover card-table">
+                          <thead>
+                            <tr>
+                              <th class="table-col-center">时间</th>
+                              <th>节点</th>
+                              <th>目标</th>
+                              <th class="table-col-center">协议</th>
+                              <th class="table-col-center">状态</th>
+                              <th class="table-col-center">耗时</th>
+                              <th class="table-col-center">上行</th>
+                              <th class="table-col-center">下行</th>
+                              <th class="table-col-center">总流量</th>
+                            </tr>
+                          </thead>
+                          <tbody id="sessions-table-body"></tbody>
+                        </table>
+                      </div>
+                      <div class="table-pagination">
+                        <div class="table-pagination-meta" id="sessions-pagination-meta">共 0 条</div>
+                        <div class="table-pagination-actions">
+                          <button id="sessions-page-prev" class="btn btn-outline-secondary btn-sm" type="button">上一页</button>
+                          <span class="table-pagination-current" id="sessions-pagination-current">第 1 / 1 页</span>
+                          <button id="sessions-page-next" class="btn btn-outline-secondary btn-sm" type="button">下一页</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="settings">
+              <div class="section-banner">
+                <div>
+                  <h2 class="section-title">配置中心</h2>
+                  <p class="section-text">
+                    先聚焦节点检测配置，支持保存自动检测参数、查看任务状态，并手动执行一轮检测。
+                  </p>
+                </div>
+                <div class="section-status-grid">
+                  <div class="status-tile">
+                    <span class="status-label">自动检测</span>
+                    <span class="status-value" id="settings-check-enabled">关闭</span>
+                  </div>
+                  <div class="status-tile">
+                    <span class="status-label">日志清理</span>
+                    <span class="status-value" id="settings-log-cleanup-enabled">启用</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row row-cards">
+                <div class="col-lg-8">
+                  <div class="card panel-card">
+                    <div class="card-header">
+                      <div class="panel-head">
+                        <div>
+                          <h3 class="card-title">节点检测配置</h3>
+                          <div class="card-subtitle">保存后会直接影响手动检测和后台定时检测</div>
+                        </div>
+                        <div class="panel-tag">节点检测</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <form id="node-check-settings-form">
+                        <div class="row">
+                          <div class="col-md-4 mb-3">
+                            <label class="form-label">自动检测</label>
+                            <select id="node-check-enabled" class="form-select">
+                              <option value="true">启用</option>
+                              <option value="false">关闭</option>
+                            </select>
+                          </div>
+                          <div class="col-md-4 mb-3">
+                            <label class="form-label">超时秒数</label>
+                            <input id="node-check-timeout-sec" class="form-control" type="number" min="3" max="120" />
+                          </div>
+                          <div class="col-md-4 mb-3">
+                            <label class="form-label">检测间隔（分钟）</label>
+                            <input id="node-check-interval-min" class="form-control" type="number" min="1" max="1440" />
+                          </div>
+                          <div class="col-md-8 mb-3">
+                            <label class="form-label">检测目标 URL</label>
+                            <input id="node-check-target-url" class="form-control" type="url" placeholder="https://ip.123408.xyz/info" />
+                          </div>
+                          <div class="col-md-4 mb-3">
+                            <label class="form-label">每轮检测数量</label>
+                            <input id="node-check-batch-size" class="form-control" type="number" min="1" max="500" />
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">检测范围</label>
+                            <select id="node-check-enabled-only" class="form-select">
+                              <option value="true">仅检测启用节点</option>
+                              <option value="false">检测全部节点</option>
+                            </select>
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">订阅状态过滤</label>
+                            <select id="node-check-skip-disabled-subscription" class="form-select">
+                              <option value="true">跳过停用订阅节点</option>
+                              <option value="false">包含停用订阅节点</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="dialog-actions settings-actions">
+                          <button type="button" class="btn btn-outline-secondary action-btn-secondary" id="node-check-run-now">立即执行一次</button>
+                          <button type="button" class="btn btn-amber action-btn-primary" id="node-check-save">保存配置</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4">
+                  <div class="card panel-card h-100">
+                    <div class="card-header">
+                      <div class="panel-head">
+                        <div>
+                          <h3 class="card-title">任务状态</h3>
+                          <div class="card-subtitle">展示最近一次检测任务结果</div>
+                        </div>
+                        <div class="panel-tag">运行状态</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="settings-status-list">
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">当前状态</span>
+                          <span class="settings-status-value" id="node-check-status-running">空闲</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">上次开始</span>
+                          <span class="settings-status-value" id="node-check-status-started">未执行</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">上次完成</span>
+                          <span class="settings-status-value" id="node-check-status-finished">未执行</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">下一次执行</span>
+                          <span class="settings-status-value" id="node-check-status-next-run">未计划</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">检测数量</span>
+                          <span class="settings-status-value" id="node-check-status-checked">0</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">可用数量</span>
+                          <span class="settings-status-value" id="node-check-status-alive">0</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">失败数量</span>
+                          <span class="settings-status-value" id="node-check-status-failed">0</span>
+                        </div>
+                        <div class="settings-status-note" id="node-check-status-error">最近没有错误</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row row-cards mt-1">
+                <div class="col-lg-8">
+                  <div class="card panel-card">
+                    <div class="card-header">
+                      <div class="panel-head">
+                        <div>
+                          <h3 class="card-title">日志自动清理</h3>
+                          <div class="card-subtitle">默认自动清理两天前的活动日志和代理会话日志</div>
+                        </div>
+                        <div class="panel-tag">日志清理</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <form id="log-cleanup-settings-form">
+                        <div class="row">
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">自动清理</label>
+                            <select id="log-cleanup-enabled" class="form-select">
+                              <option value="true">启用</option>
+                              <option value="false">关闭</option>
+                            </select>
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">保留天数</label>
+                            <input id="log-cleanup-retention-days" class="form-control" type="number" min="1" max="365" />
+                          </div>
+                        </div>
+                        <div class="form-hint">当前会清理 <code>activity_logs</code> 和 <code>proxy_sessions</code> 中超过保留天数的记录。</div>
+                        <div class="dialog-actions settings-actions">
+                          <button type="button" class="btn btn-amber action-btn-primary" id="log-cleanup-save">保存配置</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4">
+                  <div class="card panel-card h-100">
+                    <div class="card-header">
+                      <div class="panel-head">
+                        <div>
+                          <h3 class="card-title">清理状态</h3>
+                          <div class="card-subtitle">展示最近一次日志清理任务结果</div>
+                        </div>
+                        <div class="panel-tag">后台任务</div>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="settings-status-list">
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">当前状态</span>
+                          <span class="settings-status-value" id="log-cleanup-status-running">空闲</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">上次开始</span>
+                          <span class="settings-status-value" id="log-cleanup-status-started">未执行</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">上次完成</span>
+                          <span class="settings-status-value" id="log-cleanup-status-finished">未执行</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">下一次执行</span>
+                          <span class="settings-status-value" id="log-cleanup-status-next-run">未计划</span>
+                        </div>
+                        <div class="settings-status-item">
+                          <span class="settings-status-label">最近清理</span>
+                          <span class="settings-status-value" id="log-cleanup-status-deleted">0</span>
+                        </div>
+                        <div class="settings-status-note" id="log-cleanup-status-error">最近没有错误</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="content-section" data-section="api-docs">
+              <div class="api-doc-page">
+                <div class="api-doc-header">
+                  <h2 class="section-title">API 文档</h2>
+                  <p class="section-text">这里展示当前服务已经实现的真实接口。点击任一接口，可以展开查看请求参数、请求体和返回示例。</p>
+                </div>
+
+                <div class="api-doc-intro">
+                  <h3 class="api-doc-intro-title">快速开始</h3>
+                  <ol class="api-doc-intro-list">
+                    <li>先确认服务已启动，控制接口默认地址是 <code>http://127.0.0.1:3481</code></li>
+                    <li>后台页面里的订阅管理、节点管理、配置中心，全部直接使用下面这些接口</li>
+                    <li>接口示例里的请求体和返回体都来自当前项目已实现的真实字段</li>
+                    <li>需要调试节点检测时，优先检查 <code>mihomo</code> 和本地监听端口是否已启动</li>
+                  </ol>
+                </div>
+
+                <div class="api-doc-section-head">
+                  <h3 class="api-doc-section-title">API 端点列表</h3>
+                  <p class="api-doc-section-text">每个接口单独一行显示，交互方式参考你给的示例页。</p>
+                </div>
+
+                <div class="api-doc-tabs" role="tablist" aria-label="API 文档分组">
+                  <button type="button" class="api-doc-tab active" data-api-tab-target="public" aria-selected="true">Public 接口</button>
+                  <button type="button" class="api-doc-tab" data-api-tab-target="proxy-usage" aria-selected="false">代理使用</button>
+                  <button type="button" class="api-doc-tab" data-api-tab-target="admin" aria-selected="false">Admin 接口</button>
+                </div>
+
+                <div class="api-doc-tab-panel active" data-api-tab-panel="public">
+                  <div class="api-doc-section-head">
+                    <h3 class="api-doc-section-title">Public 接口</h3>
+                    <p class="api-doc-section-text">对外消费接口，不需要后台登录，适合客户端或外部系统直接调用。</p>
+                  </div>
+
+                  <div class="api-endpoint-stack">
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">健康检查</span>
+                        <span class="api-endpoint-path">/healthz</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">用于确认控制服务是否存活。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "status": "ok"
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">获取公开代理</span>
+                        <span class="api-endpoint-path">/api/v1/public/proxies</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">统一的公开代理入口。不传参数时默认随机返回 1 个可用代理；传入归属地时按条件筛选。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求参数</div>
+                        <pre class="api-doc-code">GET /api/v1/public/proxies
+
+query:
+- location: 按国家 / 区域 / 城市筛选，例如 美国
+- protocol: 按协议筛选，例如 ss / trojan / vmess / vless
+- count: 返回数量，默认 1
+- strict: true / false，严格按条件筛选，默认 false</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "fallback": "random",
+  "items": [
+    {
+      "id": "node_xxx",
+      "name": "美国03",
+      "port": 42018,
+      "protocol": "trojan",
+      "alive": true,
+      "latencyMs": 183,
+      "location": "美国 / California / Santa Clara",
+      "subscriptionName": "云捷测试订阅"
+    }
+  ],
+  "requested": {
+    "count": 1,
+    "location": "",
+    "protocol": "",
+    "strict": false
+  },
+  "total": 1
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">解析指定代理并自动回退</span>
+                        <span class="api-endpoint-path">/api/v1/public/proxies/resolve</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">优先返回指定代理；如果不可用，则先尝试同归属地可用代理，再随机回退到任意可用代理。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求参数</div>
+                        <pre class="api-doc-code">GET /api/v1/public/proxies/resolve?id=node-id</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "requestedId": "node-id",
+  "resolvedId": "node-id-2",
+  "fallback": "same_location",
+  "reason": "requested proxy is unavailable",
+  "proxy": {
+    "id": "node-id-2",
+    "name": "美国05",
+    "port": 42029,
+    "protocol": "ss",
+    "alive": true,
+    "location": "美国 / California / Santa Clara",
+    "subscriptionName": "云捷测试订阅"
+  }
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                </div>
+
+                <div class="api-doc-tab-panel" data-api-tab-panel="proxy-usage" hidden>
+                  <div class="api-doc-section-head">
+                    <h3 class="api-doc-section-title">代理使用</h3>
+                    <p class="api-doc-section-text">支持两种用法：先通过 Public 接口拿节点端口再走代理，或者直接使用后台里配置好的分组端口访问 <code>3480 / 3482</code>。</p>
+                  </div>
+
+                  <div class="api-doc-grid">
+                  <div class="api-doc-block">
+                    <div class="api-doc-title">使用说明</div>
+                    <pre class="api-doc-code">方式一：节点代理
+- 先调用 GET /api/v1/public/proxies 或 /api/v1/public/proxies/resolve
+- 取返回结果里的 port 字段，例如 42018
+- 再把这个端口当作代理用户名去访问网关
+
+方式二：分组代理
+- 直接使用后台“分组管理”里配置的分组端口，例如 45400
+- 不需要先调用公开接口
+- 网关会按分组配置自动路由到该分组下的有效节点
+
+认证规则
+- 用户名必须是“节点端口”或“分组端口”
+- 密码当前仅作占位，填任意非空值即可，例如 x
+- HTTP 入口是 3480
+- SOCKS5 入口是 3482，建议优先使用 socks5h:// 让域名解析也走代理
+
+部署说明
+- 127.0.0.1 仅适合本机测试
+- 局域网或服务器访问时，请把 127.0.0.1 换成实际网关 IP
+- 如果本机配置了 HTTP_PROXY / HTTPS_PROXY / ALL_PROXY，测试前建议先清空，避免串到系统代理</pre>
+                  </div>
+                  <div class="api-doc-block">
+                    <div class="api-doc-title">节点代理步骤</div>
+                    <pre class="api-doc-code">1. 调用 GET /api/v1/public/proxies 或 /api/v1/public/proxies/resolve
+2. 取返回结果里的 port 字段，例如 42018
+3. HTTP 代理地址写成 http://42018:x@网关IP:3480
+4. SOCKS5 代理地址写成 socks5h://42018:x@网关IP:3482
+
+说明：
+- 用户名必须是节点端口
+- 密码当前仅作占位，填任意非空值即可
+- 网关 IP 请换成部署机器地址，例如 192.168.2.200</pre>
+                  </div>
+                  <div class="api-doc-block">
+                    <div class="api-doc-title">HTTP 代理示例</div>
+                    <pre class="api-doc-code">curl "http://127.0.0.1:3481/api/v1/public/proxies?count=1"
+
+curl --proxy "http://42018:x@127.0.0.1:3480" \
+  https://ipinfo.io/json</pre>
+                  </div>
+                  <div class="api-doc-block">
+                    <div class="api-doc-title">SOCKS5 代理示例</div>
+                    <pre class="api-doc-code">curl "http://127.0.0.1:3481/api/v1/public/proxies/resolve?id=node-id"
+
+curl --proxy "socks5h://42018:x@127.0.0.1:3482" \
+  https://ipinfo.io/json</pre>
+                  </div>
+                  <div class="api-doc-block">
+                    <div class="api-doc-title">分组代理示例</div>
+                    <pre class="api-doc-code"># 直接使用分组端口，不需要先调公开接口
+
+curl --proxy "http://45400:x@127.0.0.1:3480" \
+  https://ip.123408.xyz/info
+
+curl --proxy "socks5h://45400:x@127.0.0.1:3482" \
+  https://ip.123408.xyz/info</pre>
+                  </div>
+                  <div class="api-doc-block">
+                    <div class="api-doc-title">Python 示例</div>
+                    <pre class="api-doc-code">import json
+import urllib.request
+
+proxy_port = 45400  # 也可以替换成公开接口返回的节点端口
+proxy = f"http://{proxy_port}:x@127.0.0.1:3480"
+
+opener = urllib.request.build_opener(
+    urllib.request.ProxyHandler({
+        "http": proxy,
+        "https": proxy,
+    })
+)
+req = urllib.request.Request(
+    "https://ip.123408.xyz/info",
+    headers={"User-Agent": "mihomo-proxy-demo/1.0"},
+)
+
+with opener.open(req, timeout=15) as resp:
+    data = json.loads(resp.read().decode("utf-8"))
+
+print(json.dumps(data, ensure_ascii=False, indent=2))</pre>
+                  </div>
+                  <div class="api-doc-block">
+                    <div class="api-doc-title">排查建议</div>
+                    <pre class="api-doc-code">1. 先访问 GET /healthz，确认网关服务存活
+2. 再确认分组端口或节点端口在后台中是启用状态
+3. 如果 curl 失败，优先加 -v 查看代理握手和返回状态
+4. 本机测试时可显式清空系统代理环境变量：
+
+HTTP_PROXY= HTTPS_PROXY= ALL_PROXY= \
+curl --proxy "http://45400:x@127.0.0.1:3480" https://ip.123408.xyz/info</pre>
+                  </div>
+                </div>
+
+                </div>
+
+                <div class="api-doc-tab-panel" data-api-tab-panel="admin" hidden>
+                  <div class="api-doc-section-head">
+                    <h3 class="api-doc-section-title">Admin 接口</h3>
+                    <p class="api-doc-section-text">后台管理接口，需要先登录后台，再通过 <code>/api/v1/admin/*</code> 访问。</p>
+                  </div>
+
+                  <div class="api-endpoint-stack">
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">读取当前 Mihomo 生效配置</span>
+                        <span class="api-endpoint-path">/api/v1/admin/mihomo-config</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求参数</div>
+                        <pre class="api-doc-code">GET /api/v1/admin/mihomo-config
+
+query:
+- page: 页码，默认 1
+- pageSize: 每页条数，默认 20
+- keyword: 搜索 listener 名称、端口、proxy 名称或 server</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "exists": true,
+  "path": "generated/config.yaml",
+  "page": 1,
+  "pageSize": 20,
+  "total": 46,
+  "proxyTotal": 46,
+  "listenerTotal": 46,
+  "updatedAt": "2026-03-25T13:00:00Z",
+  "items": [
+    {
+      "listenerName": "socks-1",
+      "listenerType": "socks",
+      "listen": "0.0.0.0",
+      "port": 40000,
+      "proxyName": "美国01",
+      "proxyType": "trojan",
+      "proxyServer": "1.2.3.4",
+      "proxyPort": 443,
+      "udp": true
+    }
+  ]
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-post">POST</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">手动同步 Mihomo 配置</span>
+                        <span class="api-endpoint-path">/api/v1/admin/mihomo-config/sync</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">从数据库里的有效节点重建并覆盖当前 <code>config.yaml</code>。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "path": "generated/config.yaml",
+  "proxyCount": 46,
+  "listenerCount": 46,
+  "updatedAt": "2026-03-25T13:05:00Z"
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">获取概览统计</span>
+                        <span class="api-endpoint-path">/api/v1/admin/dashboard/summary</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">概览页顶部的订阅数、节点数、最近导入时间都来自这里。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "subscriptionTotal": 3,
+  "subscriptionEnabled": 3,
+  "nodeTotal": 46,
+  "nodeEnabled": 46,
+  "lastImportAt": "2026-03-23T10:30:00Z"
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">获取最近事件</span>
+                        <span class="api-endpoint-path">/api/v1/admin/activities</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">首页“最近事件”使用这个接口，支持通过 <code>limit</code> 控制数量。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求参数</div>
+                        <pre class="api-doc-code">GET /api/v1/admin/activities?limit=8</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "items": [
+    {
+      "id": "act_xxx",
+      "title": "手动执行节点检测",
+      "detail": "检测 20 个节点，可用 16 个",
+      "createdAt": "2026-03-23T10:42:00Z"
+    }
+  ]
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-post">POST</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">导入订阅或节点</span>
+                        <span class="api-endpoint-path">/api/v1/admin/import</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">导入中心统一使用这一个入口，支持订阅 URL、完整 Mihomo proxy JSON 节点数组、Clash YAML、Base64 订阅内容和多行 URI。导入成功后会自动尝试同步 <code>config.yaml</code>。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">订阅导入请求体</div>
+                        <pre class="api-doc-code">{
+  "subscriptionUrl": "https://example.com/subscription"
+}</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">单节点 / 节点数组导入请求体</div>
+                        <pre class="api-doc-code">{
+  "nodes": [
+    {
+      "name": "美国01",
+      "type": "trojan",
+      "server": "1.2.3.4",
+      "port": 443,
+      "password": "secret",
+      "sni": "example.com",
+      "skip-cert-verify": true
+    }
+  ]
+}</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">批量原文导入请求体</div>
+                        <pre class="api-doc-code">{
+  "raw": "proxies:\n  - name: SG-1\n    type: ss\n    server: 1.2.3.4\n    port: 443\n    password: secret\n    cipher: aes-128-gcm"
+}</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "imported": 1,
+  "items": [
+    {
+      "id": "node_xxx",
+      "name": "美国01",
+      "port": 42038
+    }
+  ],
+  "warning": "mihomo 配置自动同步失败：..."
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">获取订阅列表</span>
+                        <span class="api-endpoint-path">/api/v1/admin/subscriptions</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">订阅管理页列表数据来源，支持按关键字和启停状态筛选。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求参数</div>
+                        <pre class="api-doc-code">GET /api/v1/admin/subscriptions
+
+query:
+- keyword: 按订阅名称或地址模糊搜索
+- enabled: true / false</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "items": [
+    {
+      "id": "sub_manual_default",
+      "name": "手动导入",
+      "url": "manual://default",
+      "nodeCount": 0,
+      "enabled": true,
+      "portStart": 40000,
+      "portEnd": 55000
+    }
+  ],
+  "total": 3
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-post">POST</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">新增订阅</span>
+                        <span class="api-endpoint-path">/api/v1/admin/subscriptions</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求体</div>
+                        <pre class="api-doc-code">{
+  "name": "云捷测试订阅",
+  "url": "https://example.com/subscription",
+  "enabled": true
+}</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "id": "sub_xxx",
+  "name": "云捷测试订阅",
+  "url": "https://example.com/subscription",
+  "nodeCount": 0,
+  "enabled": true
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-patch">PATCH</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">启用或停用订阅</span>
+                        <span class="api-endpoint-path">/api/v1/admin/subscriptions/{id}/enabled</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求体</div>
+                        <pre class="api-doc-code">{
+  "enabled": false
+}</pre>
+                      </div>
+                      <p class="api-endpoint-desc">订阅停用后，对应节点会同步变为不可操作状态。</p>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-post">POST</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">导入指定订阅</span>
+                        <span class="api-endpoint-path">/api/v1/admin/subscriptions/{id}/import</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">订阅管理页里的“导入”按钮会调用这个接口。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "imported": 46,
+  "items": [
+    {
+      "id": "node_xxx",
+      "name": "美国01",
+      "port": 42038
+    }
+  ]
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-delete">DELETE</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">删除订阅下全部节点</span>
+                        <span class="api-endpoint-path">/api/v1/admin/subscriptions/{id}/nodes</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <p class="api-endpoint-desc">只删除该订阅导入的节点，不删除订阅本身。</p>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "deleted": 46
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-delete">DELETE</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">删除订阅记录</span>
+                        <span class="api-endpoint-path">/api/v1/admin/subscriptions/{id}</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "success": true
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">获取节点列表</span>
+                        <span class="api-endpoint-path">/api/v1/admin/nodes</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求参数</div>
+                        <pre class="api-doc-code">GET /api/v1/admin/nodes
+
+query:
+- keyword: 按节点名称、所属订阅搜索
+- location: 按国家 / 区域 / 城市筛选
+- protocol: ss / trojan / vmess / vless
+- enabled: true / false</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "items": [
+    {
+      "id": "node-id",
+      "name": "美国01",
+      "port": 42038,
+      "protocol": "trojan",
+      "enabled": true,
+      "alive": true,
+      "latencyMs": 2469,
+      "lastCheckedAt": "2026-03-27T08:18:00Z",
+      "sourceSubscriptionName": "云捷测试订阅",
+      "countryName": "美国",
+      "regionName": "California",
+      "city": "Santa Clara"
+    }
+  ],
+  "total": 2
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-post">POST</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">批量检测节点</span>
+                        <span class="api-endpoint-path">/api/v1/admin/nodes/check</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求体</div>
+                        <pre class="api-doc-code">{
+  "ids": ["node-id-1", "node-id-2"]
+}
+
+当 ids 为空时，后端会按当前规则选择一批节点执行检测。</pre>
+                      </div>
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "checked": 20,
+  "alive": 16,
+  "failed": 4
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-post">POST</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">检测单个节点</span>
+                        <span class="api-endpoint-path">/api/v1/admin/nodes/{id}/check</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "node": {
+    "id": "node-id",
+    "name": "美国01",
+    "alive": true,
+    "countryName": "美国",
+    "regionName": "California",
+    "city": "Santa Clara",
+    "provider": "DigitalOcean, LLC"
+  },
+  "alive": true,
+  "latencyMs": 2469
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-patch">PATCH</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">启用或停用单个节点</span>
+                        <span class="api-endpoint-path">/api/v1/admin/nodes/{id}/enabled</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求体</div>
+                        <pre class="api-doc-code">{
+  "enabled": false
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-delete">DELETE</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">删除单个节点</span>
+                        <span class="api-endpoint-path">/api/v1/admin/nodes/{id}</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "success": true
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-get">GET</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">读取节点检测配置</span>
+                        <span class="api-endpoint-path">/api/v1/admin/settings/node-check</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "enabled": true,
+  "targetUrl": "https://ip.123408.xyz/info",
+  "timeoutSec": 15,
+  "intervalMin": 10,
+  "batchSize": 20,
+  "enabledOnly": false,
+  "skipDisabledSubscription": true,
+  "status": {
+    "running": false,
+    "lastChecked": 20,
+    "lastAlive": 0,
+    "lastFailed": 20
+  }
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-put">PUT</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">保存节点检测配置</span>
+                        <span class="api-endpoint-path">/api/v1/admin/settings/node-check</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">请求体</div>
+                        <pre class="api-doc-code">{
+  "enabled": true,
+  "targetUrl": "https://ip.123408.xyz/info",
+  "timeoutSec": 15,
+  "intervalMin": 10,
+  "batchSize": 20,
+  "enabledOnly": false,
+  "skipDisabledSubscription": true
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="api-endpoint-item">
+                    <summary class="api-endpoint-toggle">
+                      <span class="api-method api-method-post">POST</span>
+                      <span class="api-endpoint-main">
+                        <span class="api-endpoint-title">立即执行一轮节点检测</span>
+                        <span class="api-endpoint-path">/api/v1/admin/settings/node-check/run</span>
+                      </span>
+                      <span class="api-endpoint-arrow">⌄</span>
+                    </summary>
+                    <div class="api-endpoint-panel">
+                      <div class="api-doc-block">
+                        <div class="api-doc-title">返回示例</div>
+                        <pre class="api-doc-code">{
+  "running": false,
+  "lastStartedAt": "2026-03-23T03:26:23Z",
+  "lastFinishedAt": "2026-03-23T03:31:23Z",
+  "lastChecked": 20,
+  "lastAlive": 0,
+  "lastFailed": 20
+}</pre>
+                      </div>
+                    </div>
+                  </details>
+
+                </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="subscription-dialog" id="subscription-dialog">
+      <form method="dialog" class="subscription-dialog-form" autocomplete="off">
+        <div class="dialog-header">
+          <div>
+            <h3 class="card-title mb-1">新增订阅</h3>
+            <div class="card-subtitle">创建后可在订阅管理页直接手动导入</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">订阅名称</label>
+            <input id="subscription-name" class="form-control" type="text" placeholder="主订阅-A" autocomplete="off" />
+          </div>
+          <div class="col-md-5 mb-3">
+            <label class="form-label">订阅地址</label>
+            <input id="subscription-url" class="form-control" type="url" placeholder="https://example.com/subscription" autocomplete="off" />
+          </div>
+          <div class="col-md-3 mb-3">
+            <label class="form-label">状态</label>
+            <select id="subscription-enabled" class="form-select">
+              <option value="true">启用</option>
+              <option value="false">停用</option>
+            </select>
+          </div>
+          <div class="col-12 mb-1">
+            <div class="form-hint">创建订阅后，导入节点时会由后端自动分配可用端口。</div>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-outline-secondary action-btn-secondary" id="subscription-dialog-cancel">取消</button>
+          <button type="button" class="btn btn-amber action-btn-primary" id="subscription-dialog-save">保存订阅</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="subscription-dialog node-group-dialog" id="node-group-dialog">
+      <form method="dialog" class="subscription-dialog-form node-group-dialog-form" autocomplete="off">
+        <div class="dialog-header node-group-dialog-header">
+          <div>
+            <h3 class="card-title mb-1" id="node-group-dialog-title">新增分组</h3>
+            <div class="card-subtitle" id="node-group-dialog-subtitle">保存时会同时提交分组资料和分组节点关系。</div>
+          </div>
+          <button type="button" class="dialog-close-btn" id="node-group-dialog-close" aria-label="关闭弹窗">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <div class="node-group-dialog-body">
+          <div class="node-group-editor-grid">
+            <div class="filter-field">
+              <label class="filter-label">分组名称</label>
+              <input id="node-group-name" class="form-control" type="text" placeholder="日本分组" autocomplete="off" />
+            </div>
+            <div class="filter-field">
+              <label class="filter-label">分组端口</label>
+              <input id="node-group-port" class="form-control" type="number" min="1" max="65535" placeholder="留空自动分配" />
+            </div>
+            <div class="filter-field">
+              <label class="filter-label">策略</label>
+              <select id="node-group-strategy" class="form-select">
+                <option value="random">random（随机）</option>
+                <option value="round_robin">round_robin（轮询）</option>
+                <option value="failover">failover（主备切换）</option>
+                <option value="sticky">sticky（客户端粘滞）</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="filter-label">状态</label>
+              <select id="node-group-enabled" class="form-select">
+                <option value="true">启用</option>
+                <option value="false">停用</option>
+              </select>
+            </div>
+          </div>
+          <div class="node-group-editor-actions node-group-dialog-meta">
+            <div>
+              <div class="node-group-editor-summary" id="node-group-summary">已选 0 个节点</div>
+            </div>
+          </div>
+          <div class="table-toolbar">
+            <div class="toolbar-grid toolbar-grid-node-group-nodes">
+              <div class="filter-field">
+                <label class="filter-label">关键词</label>
+                <input id="node-group-node-filter" class="form-control" type="text" placeholder="搜索节点名称、server、归属地或订阅" />
+              </div>
+              <div class="filter-field">
+                <label class="filter-label">订阅</label>
+                <select id="node-group-node-subscription-filter" class="form-select">
+                  <option value="">全部订阅</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label class="filter-label">显示范围</label>
+                <select id="node-group-node-selection-filter" class="form-select">
+                  <option value="all">所有节点</option>
+                  <option value="selected">选中节点</option>
+                  <option value="unselected">未选中节点</option>
+                </select>
+              </div>
+              <div class="filter-actions">
+                <button id="node-group-node-reset" class="btn btn-outline-secondary node-group-toolbar-btn" type="button">重置</button>
+              </div>
+              <div class="filter-actions">
+                <button id="node-group-select-filtered" class="btn btn-outline-secondary node-group-toolbar-btn" type="button">当前筛选全选</button>
+              </div>
+            </div>
+          </div>
+          <div class="node-group-node-list" id="node-group-node-list"></div>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-outline-secondary action-btn-secondary" id="node-group-dialog-cancel">取消</button>
+          <button type="button" class="btn btn-amber action-btn-primary" id="node-group-dialog-save">保存分组</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="subscription-dialog confirm-dialog" id="confirm-dialog">
+      <form method="dialog" class="subscription-dialog-form confirm-dialog-form">
+        <div class="confirm-kicker">危险操作确认</div>
+        <div class="dialog-header">
+          <div>
+            <h3 class="card-title mb-1" id="confirm-dialog-title">确认操作</h3>
+            <div class="card-subtitle" id="confirm-dialog-desc">请确认是否继续执行。</div>
+          </div>
+        </div>
+        <div class="confirm-dialog-note" id="confirm-dialog-note">
+          删除后将立即生效，且无法自动恢复。
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-outline-secondary action-btn-secondary" id="confirm-dialog-cancel">取消</button>
+          <button type="button" class="btn btn-danger action-btn-primary" id="confirm-dialog-confirm">确认删除</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/zh.js"></script>
+    <script src="./assets/admin.js?v=20260327-01"></script>
+  </body>
+</html>
