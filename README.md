@@ -233,3 +233,10 @@ python3 scripts/check_google_via_random_proxy.py \
 https://ps.lomicloud.com/c/?sid=78682&token=2zotUenXj0Ar
 https://52pokemon.yunjnet.com/api/v1/client/subscribe?token=ec9a0cfd5428a71babbcdaac387ba5a9
 ```
+
+---
+
+## Contributors & Acknowledgments
+
+- **[obhasashare2024-namo](https://github.com/obhasashare2024-namo)** — Project Lead & Maintainer
+- **Google Gemini & Anthropic Claude** — AI Engineering Collaborators (`Co-authored-by: Gemini`, `Co-authored-by: Claude`)
